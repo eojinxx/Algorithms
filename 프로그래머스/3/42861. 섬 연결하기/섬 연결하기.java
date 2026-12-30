@@ -1,49 +1,26 @@
 import java.util.*;
 
 class Solution {
-    private int[] unf;
-    
-    static class Edge implements Comparable<Edge> {
-        int s, d, w;
-        
-        Edge(int s, int d, int w) {
-            this.s = s;
-            this.d = d;
-            this.w = w;
-        }
-        
-        @Override 
-        public int compareTo(Edge e) {
-            return this.w - e.w;
-        }
-    }
+    private static int[] unf;
     
     public int solution(int n, int[][] costs) {
-        unf = new int[n];
-        ArrayList<Edge> list = new ArrayList<>();
         int ans = 0;
-        
+        int edges = 0;
+        Arrays.sort(costs, (o1, o2) -> Integer.compare(o1[2], o2[2]));
+        unf = new int[n];
         for (int i = 0; i < n; i++) {
             unf[i] = i;
         }
         
-        for (int i = 0; i < costs.length; i++) {
-            list.add(new Edge(costs[i][0], costs[i][1], costs[i][2]));
-        }
-        
-        Collections.sort(list);
-        
-        int cnt = 0;
-        for (Edge cur : list) {
-            if (find(cur.s) != find(cur.d)) {
-                ans += cur.w;
-                union(cur.s, cur.d);
-                cnt++;
+        for (int[] edge : costs) {
+            if (find(edge[0]) != find(edge[1])) {
+                ans += edge[2];
+                union(edge[0], edge[1]);
+                edges++;
             }
             
-            if (cnt == n - 1) break;
+            if (edges == n - 1) break;
         }
-        
         return ans;
     }
     
